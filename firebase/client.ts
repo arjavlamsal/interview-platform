@@ -1,9 +1,9 @@
 // Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
+import { initializeApp, getApp, getApps } from "firebase/app";
+import { getAuth } from "firebase/auth";
+import { getFirestore } from "firebase/firestore";
+// import { getAnalytics } from "firebase/analytics";
 // https://firebase.google.com/docs/web/setup#available-libraries
-
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
@@ -17,5 +17,9 @@ const firebaseConfig = {
 };
 
 // Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+const app = !getApps.length? initializeApp(firebaseConfig) : getApp(); // Check if there are any initialized apps, if not initialize a new one
+// const analytics = getAnalytics(app);
+
+export const auth = getAuth(app); // Initialize Firebase Authentication and get a reference to the service
+export const db = getFirestore(app); // Initialize Cloud Firestore and get a reference to the service
+// Now you can use `auth` and `db` in your application to interact with Firebase Authentication and Firestore respectively

@@ -11,9 +11,7 @@ export async function POST(request: Request) {
 
     // Text generation using Gemini
     const { text: questions } = await generateText({
-      model: google("gemini-2.0-flash-001", {
-        apiKey: process.env.GOOGLE_GENERATIVEAI_API_KEY, // Pass the API key here
-      }),
+      model: google("gemini-2.0-flash-001"),
       prompt: `Prepare questions for a job interview.
         The job role is ${role}.
         The job experience level is ${level}.

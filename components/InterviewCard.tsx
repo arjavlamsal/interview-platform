@@ -24,7 +24,6 @@ const InterviewCard = async ({
         })
       : null;
 
-
   const normalizedType = /mix/gi.test(type) ? "Mixed" : type;
 
   const badgeColor =

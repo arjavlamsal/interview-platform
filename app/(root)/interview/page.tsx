@@ -9,7 +9,7 @@ const Page = async () => {
       <h3>Interview generation</h3>
 
       <Agent
-        userName={user?.name!}
+        userName={user?.name || "Guest"} // Should be removed if does not work.
         userId={user?.id}
         profileImage={user?.profileURL}
         type="generate"

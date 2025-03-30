@@ -13,13 +13,26 @@ import {
 async function Home() {
   const user = await getCurrentUser();
 
+  if (!user || !user.id) {
+    // Redirect to login or handle unauthenticated state
+    return (
+      <section className="flex flex-col items-center justify-center h-screen">
+        <h2>Please log in to view your interviews</h2>
+        <Button asChild className="btn-primary mt-4">
+          <Link href="/login">Go to Login</Link>
+        </Button>
+      </section>
+    );
+  }
+
   const [userInterviews, allInterview] = await Promise.all([
-    getInterviewsByUserId(user?.id!),
-    getLatestInterviews({ userId: user?.id! }),
+    getInterviewsByUserId(user.id),
+    getLatestInterviews({ userId: user.id }),
   ]);
 
-  const hasPastInterviews = userInterviews?.length! > 0;
-  const hasUpcomingInterviews = allInterview?.length! > 0;
+// Use optional chaining and default to an empty array if undefined
+const hasPastInterviews = (userInterviews?.length ?? 0) > 0;
+const hasUpcomingInterviews = (allInterview?.length ?? 0) > 0;
 
   return (
     <>
@@ -52,7 +65,7 @@ async function Home() {
             userInterviews?.map((interview) => (
               <InterviewCard
                 key={interview.id}
-                userId={user?.id}
+                userId={user.id}
                 interviewId={interview.id}
                 role={interview.role}
                 type={interview.type}
@@ -74,7 +87,7 @@ async function Home() {
             allInterview?.map((interview) => (
               <InterviewCard
                 key={interview.id}
-                userId={user?.id}
+                userId={user.id}
                 interviewId={interview.id}
                 role={interview.role}
                 type={interview.type}

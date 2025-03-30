@@ -1,12 +1,7 @@
-import AuthForm from '@/components/AuthForm'
-import React from 'react'
+import AuthForm from "@/components/AuthForm";
 
-const page = () => {
-  return (
-    <div>
-      <AuthForm type="sign-up"/>
-    </div>
-  )
-}
+const Page = () => {
+  return <AuthForm type="sign-up" />;
+};
 
-export default page
+export default Page;
